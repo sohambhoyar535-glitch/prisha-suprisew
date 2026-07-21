@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Surprise for Prisha ❤️</title>
+<style>
+body{
+margin:0;font-family:Arial,sans-serif;
+background:linear-gradient(135deg,#ff9a9e,#fad0c4,#ffd1ff);
+display:flex;justify-content:center;align-items:center;
+height:100vh;overflow:hidden;
+}
+.card{
+background:#fff;padding:30px;border-radius:20px;
+max-width:650px;width:90%;text-align:center;
+box-shadow:0 10px 30px rgba(0,0,0,.2);z-index:2;
+}
+button{
+padding:12px 25px;border:none;border-radius:25px;
+background:#ff2e74;color:#fff;font-size:18px;cursor:pointer;
+}
+.hidden{display:none;}
+input{padding:10px;width:85%;margin:10px;border-radius:8px;}
+.float{position:fixed;font-size:24px;animation:up 10s linear infinite;}
+@keyframes up{
+0%{transform:translateY(110vh);opacity:0;}
+20%{opacity:1;}
+100%{transform:translateY(-120vh);opacity:0;}
+}
+canvas{position:fixed;left:0;top:0;pointer-events:none;}
+.cert{border:5px solid gold;border-radius:15px;padding:20px;background:#fff8dc;}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="card">
+<div id="p1">
+<h1>❤️ Hi Prisha ❤️</h1>
+<p>I made something special just for you.</p>
+<button onclick="show(2)">Click Here</button>
+</div>
+
+<div id="p2" class="hidden">
+<h2>Question 1</h2>
+<p>Who loves the other more? 😊</p>
+<input placeholder="Your answer">
+<br><button onclick="show(3)">Next</button>
+</div>
+
+<div id="p3" class="hidden">
+<h2>Question 2</h2>
+<p>Will you always stay with me? 💖</p>
+<button onclick="show(4)">Yes ❤️</button>
+</div>
+
+<div id="p4" class="hidden">
+<div class="cert">
+<h1>💍 Love Certificate 💍</h1>
+<h2>Soham ❤️ Prisha</h2>
+<p>This is a fun keepsake celebrating your love.</p>
+<h2>🎉 Prisha, you are officially Mrs. Soham ❤️</h2>
+<p><em>(Just for fun 😊)</em></p>
+</div>
+<br>
+<button onclick="fireworks()">Celebrate 🎆</button>
+</div>
+</div>
+
+<script>
+function show(n){
+document.querySelectorAll('.card>div').forEach(x=>x.classList.add('hidden'));
+document.getElementById('p'+n).classList.remove('hidden');
+}
+for(let i=0;i<35;i++){
+let d=document.createElement('div');
+d.className='float';
+d.innerHTML=Math.random()>0.5?'❤️':'🌹';
+d.style.left=Math.random()*100+'vw';
+d.style.animationDuration=(6+Math.random()*6)+'s';
+document.body.appendChild(d);
+}
+const canvas=document.getElementById('c');
+const ctx=canvas.getContext('2d');
+canvas.width=innerWidth;canvas.height=innerHeight;
+let pts=[];
+function fireworks(){
+for(let i=0;i<250;i++){
+pts.push({x:innerWidth/2,y:innerHeight/2,
+dx:(Math.random()-0.5)*12,
+dy:(Math.random()-0.5)*12,
+life:120,r:2+Math.random()*4});
+}}
+(function anim(){
+requestAnimationFrame(anim);
+ctx.clearRect(0,0,canvas.width,canvas.height);
+pts.forEach((p,i)=>{
+ctx.beginPath();
+ctx.fillStyle=`hsl(${Math.random()*360},100%,60%)`;
+ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+ctx.fill();
+p.x+=p.dx;p.y+=p.dy;p.dy+=0.05;p.life--;
+if(p.life<0)pts.splice(i,1);
+});
+})();
+</script>
+</body>
+</html>
